@@ -21,13 +21,15 @@ public sealed class Dialog_ChooseFavoriteColor : Window
     private ColorDef selected;
     private Vector2 scrollPosition;
 
-    public override Vector2 InitialSize => new(500f, 560f);
+    public override Vector2 InitialSize => new(460f, 400f);
 
     public Dialog_ChooseFavoriteColor(Pawn pawn)
     {
         this.pawn = pawn;
         selected = pawn.story.favoriteColor;
+        // Same color types the game picks from when it generates a pawn.
         allColors = DefDatabase<ColorDef>.AllDefsListForReading
+            .Where(def => def.colorType is ColorType.Misc or ColorType.Ideo)
             .OrderBy(def => def.colorType)
             .ThenBy(def => def.displayOrder)
             .ToList();
